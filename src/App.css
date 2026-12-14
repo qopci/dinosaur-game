@@ -65,6 +65,7 @@
   background-color: #eeeeee;
 }
 
+/* Main game area and score */
 .game-container {
   width: 100%;
 }
@@ -100,6 +101,7 @@
   user-select: none;
 }
 
+/* Clouds and game characters */
 .cloud-layer {
   position: absolute;
   top: 0;
@@ -308,6 +310,7 @@
   border-top: 2px solid #535353;
 }
 
+/* Start and game-over screens */
 .start-screen {
   position: absolute;
   top: 50%;
@@ -401,6 +404,7 @@
   letter-spacing: 0.5px;
 }
 
+/* Game control buttons */
 .game-controls {
   display: flex;
   justify-content: center;
@@ -460,6 +464,7 @@
   background-color: #eeeeee;
 }
 
+/* Weather effects */
 .rain-layer {
   position: absolute;
   inset: 0;
@@ -505,20 +510,16 @@
   position: absolute;
   inset: -16px;
   background:
-    linear-gradient(
-      to bottom,
+    linear-gradient(to bottom,
       transparent 46%,
       currentColor 46%,
       currentColor 54%,
-      transparent 54%
-    ),
-    linear-gradient(
-      to right,
+      transparent 54%),
+    linear-gradient(to right,
       transparent 46%,
       currentColor 46%,
       currentColor 54%,
-      transparent 54%
-    );
+      transparent 54%);
   transform: rotate(45deg);
   animation: sunRotate 8s linear infinite;
 }
@@ -538,6 +539,7 @@
   animation-play-state: paused;
 }
 
+/* Game instructions and footer */
 .game-info {
   width: 900px;
   max-width: calc(100% - 40px);
@@ -678,6 +680,7 @@
   text-decoration: underline;
 }
 
+/* Dark theme overrides */
 .dark-mode {
   background-color: #202124;
   color: #e8eaed;
@@ -887,16 +890,10 @@
   color: #e8eaed;
 }
 
+/* Color theme overrides */
 .color-mode .dino-image {
   filter:
-    brightness(0)
-    saturate(100%)
-    invert(70%)
-    sepia(45%)
-    saturate(1200%)
-    hue-rotate(290deg)
-    brightness(105%)
-    contrast(95%);
+    brightness(0) saturate(100%) invert(70%) sepia(45%) saturate(1200%) hue-rotate(290deg) brightness(105%) contrast(95%);
 }
 
 .color-mode .cactus,
@@ -930,14 +927,7 @@
 
 .dark-mode.color-mode .dino-image {
   filter:
-    brightness(0)
-    saturate(100%)
-    invert(70%)
-    sepia(45%)
-    saturate(1200%)
-    hue-rotate(290deg)
-    brightness(105%)
-    contrast(95%);
+    brightness(0) saturate(100%) invert(70%) sepia(45%) saturate(1200%) hue-rotate(290deg) brightness(105%) contrast(95%);
 }
 
 .dark-mode.color-mode .cactus,
@@ -969,6 +959,7 @@
   color: #f5c542;
 }
 
+/* Fullscreen layout */
 .fullscreen-active {
   min-height: 100vh;
   width: 100%;
@@ -1037,6 +1028,7 @@
   display: none;
 }
 
+/* Small-screen control layout */
 @media (max-width: 600px) {
   .game-controls {
     position: relative;
@@ -1067,6 +1059,7 @@
   }
 }
 
+/* Tablet control layout */
 @media (min-width: 601px) and (max-width: 1024px) {
   .game-controls {
     position: relative;
@@ -1095,6 +1088,7 @@
   }
 }
 
+/* Stack game information on smaller screens */
 @media (max-width: 800px) {
   .game-info {
     padding: 25px 20px;
@@ -1105,14 +1099,18 @@
   }
 }
 
+/* Hide controls unavailable on smaller screens */
 @media (max-width: 1024px) {
+
   .fullscreen-button,
   .weather-button {
     display: none;
   }
 }
 
+/* Touchscreen-specific visibility and weather colors */
 @media (pointer: coarse) {
+
   .fullscreen-button,
   .weather-button {
     display: none;
@@ -1187,6 +1185,7 @@
   }
 }
 
+/* Base document spacing and horizontal overflow */
 html,
 body {
   margin: 0;

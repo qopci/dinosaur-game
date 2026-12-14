@@ -39,9 +39,10 @@ function App() {
   const touchJumpTimer = useRef(null);
   const touchRestartBlocked = useRef(false);
 
+  // Text displayed by the game in each supported language.
   const translations = {
     en: {
-      title: 'Dinosaur Game - Chrome',
+      title: 'Dino Run',
       jump: 'Jump',
       crouch: 'Crouch',
       dark: '☾ DARK',
@@ -202,6 +203,7 @@ function App() {
 
   const t = translations[language];
 
+  // Create one audio context and reuse it for game sounds.
   function getAudioContext() {
     if (!audioContextRef.current) {
       audioContextRef.current = new (
@@ -212,6 +214,7 @@ function App() {
     return audioContextRef.current;
   }
 
+  // Play the game-over sound when sound is enabled.
   function playDeathSound() {
     if (!soundEnabled) return;
 
@@ -250,6 +253,7 @@ function App() {
     oscillator.stop(audioContext.currentTime + 0.35);
   }
 
+  // Cycle through the available weather settings.
   function cycleWeather() {
     setWeather((currentWeather) => {
       if (currentWeather === 'clear') return 'rain';
@@ -258,6 +262,7 @@ function App() {
     });
   }
 
+  // Enter or exit fullscreen mode.
   async function toggleFullscreen() {
     try {
       if (!document.fullscreenElement) {
@@ -302,6 +307,7 @@ function App() {
     };
   }, []);
 
+  // Build obstacle groups based on the current score and difficulty.
   function createPattern(
     startX,
     currentScore,
@@ -512,6 +518,7 @@ function App() {
     }
   }
 
+  // Create a cloud with a randomized vertical position.
   function createCloud(startX) {
     return {
       id: cloudId.current++,
@@ -520,6 +527,7 @@ function App() {
     };
   }
 
+  // Reset game state and prepare a new run.
   function setupGame() {
     if (touchJumpTimer.current) {
       clearTimeout(touchJumpTimer.current);
@@ -601,6 +609,7 @@ function App() {
     setGameStarted(true);
   }
 
+  // Reuse the keyboard jump handler for touch input.
   function triggerTouchJump() {
     window.dispatchEvent(
       new KeyboardEvent('keydown', {
@@ -610,6 +619,7 @@ function App() {
     );
   }
 
+  // Handle touch and pen input for jumping or starting a run.
   function handleGamePointerDown(event) {
     if (
       event.pointerType !== 'touch' &&
@@ -661,6 +671,7 @@ function App() {
     }
   }
 
+  // A downward touch movement activates crouching.
   function handleGamePointerMove(event) {
     if (
       !touchActive.current ||
@@ -689,6 +700,7 @@ function App() {
     }
   }
 
+  // Finish the current touch action and release pointer capture.
   function handleGamePointerUp(event) {
     if (
       event.pointerType !== 'touch' &&
@@ -730,6 +742,7 @@ function App() {
     }
   }
 
+  // Clear touch state if the browser cancels the pointer interaction.
   function handleGamePointerCancel(event) {
     if (
       event.pointerType !== 'touch' &&
@@ -761,20 +774,10 @@ function App() {
   }, []);
 
   useEffect(() => {
-    setObstacles([]);
-    setClouds([]);
-    setScore(0);
-    setHighScore(0);
-    setGameSpeed(17);
-    setGameOver(false);
-    setIsCrouching(false);
-    setGameStarted(false);
-  }, []);
-
-  useEffect(() => {
     scoreRef.current = score;
   }, [score]);
 
+  // Support keyboard controls and Enter to start or restart.
   useEffect(() => {
     function handleKeyDown(event) {
       if (
@@ -815,6 +818,7 @@ function App() {
     };
   }, [gameStarted, gameOver]);
 
+  // Increase the game speed as the score rises.
   useEffect(() => {
     if (!gameStarted) return;
 
@@ -822,6 +826,7 @@ function App() {
     setGameSpeed(Math.min(newSpeed, 30));
   }, [score, gameStarted]);
 
+  // Move obstacles across the game area while a run is active.
   useEffect(() => {
     if (!gameStarted || gameOver) return;
 
@@ -843,6 +848,7 @@ function App() {
     return () => clearInterval(movement);
   }, [gameStarted, gameOver, gameSpeed]);
 
+  // Spawn new obstacle patterns at intervals based on the score.
   useEffect(() => {
     if (!gameStarted || gameOver) return;
 
@@ -898,6 +904,7 @@ function App() {
     return () => clearInterval(spawn);
   }, [gameStarted, gameOver]);
 
+  // Move existing clouds and add more as they leave the screen.
   useEffect(() => {
     if (!gameStarted || gameOver) return;
 
@@ -932,6 +939,7 @@ function App() {
     return () => clearInterval(cloudMovement);
   }, [gameStarted, gameOver, gameSpeed]);
 
+  // Update the score throughout an active run.
   useEffect(() => {
     if (!gameStarted || gameOver) return;
 
@@ -954,6 +962,7 @@ function App() {
     }
   }, [gameOver]);
 
+  // Check for collisions between the dinosaur and visible obstacles.
   useEffect(() => {
     if (!gameStarted || gameOver) return;
 
@@ -1007,13 +1016,14 @@ function App() {
     return () => clearInterval(collisionCheck);
   }, [gameStarted, gameOver, isCrouching]);
 
+  // Render the game, settings, instructions, and footer.
   return (
     <div
       className={`page ${darkMode ? 'dark-mode' : ''} ${
         colorMode ? 'color-mode' : ''
       } ${gameOver ? 'game-over-active' : ''} ${
         isFullscreen ? 'fullscreen-active' : ''
-      } weather-${weather}`}
+      }`}
     >
       <header className="game-header">
         <h1>{t.title}</h1>
