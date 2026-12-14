@@ -1134,12 +1134,21 @@ button:focus-visible {
   }
 }
 
-/* Touchscreen-specific visibility and weather colors */
+/* Touchscreen-specific visibility, start instruction, and weather colors */
 @media (pointer: coarse) {
 
   .fullscreen-button,
   .weather-button {
     display: none;
+  }
+
+  .start-hint {
+    font-size: 0;
+  }
+
+  .start-hint::after {
+    content: 'Tap to start';
+    font-size: 12px;
   }
 
   .color-mode .cactus,
