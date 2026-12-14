@@ -1220,10 +1220,23 @@ button:focus-visible {
   }
 }
 
-/* Base document spacing and horizontal overflow */
+/* Document background */
 html,
-body {
+body,
+#root {
+  min-height: 100%;
   margin: 0;
   overflow-x: hidden;
-  overflow-y: auto;
+}
+
+html,
+body,
+#root {
+  background-color: white;
+}
+
+/* Match the outer document background to the active page theme */
+body:has(.page.dark-mode),
+html:has(.page.dark-mode) {
+  background-color: #202124;
 }
