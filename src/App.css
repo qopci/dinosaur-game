@@ -29,12 +29,12 @@
   margin-top: 12px;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 17px;
-  color: #777;
+  color: #595959;
 }
 
 .controls span {
   font-weight: bold;
-  color: #555;
+  color: #444;
 }
 
 .dark-mode-button {
@@ -42,9 +42,9 @@
   padding: 7px 14px;
   font-family: monospace;
   font-size: 13px;
-  color: #535353;
+  color: #444;
   background-color: white;
-  border: 1px solid #aaa;
+  border: 1px solid #777;
   border-radius: 3px;
   cursor: pointer;
   touch-action: manipulation;
@@ -97,7 +97,7 @@
   font-family: monospace;
   font-size: 20px;
   font-weight: normal;
-  color: #535353;
+  color: #444;
   user-select: none;
 }
 
@@ -319,7 +319,7 @@
   z-index: 20;
   text-align: center;
   font-family: monospace;
-  color: #535353;
+  color: #444;
   user-select: none;
 }
 
@@ -333,7 +333,7 @@
   margin-bottom: 12px;
   font-family: monospace;
   font-size: 14px;
-  color: #535353;
+  color: #444;
   background-color: white;
   border: 1px solid #535353;
   border-radius: 3px;
@@ -352,7 +352,7 @@
 
 .start-hint {
   font-size: 12px;
-  color: #777;
+  color: #595959;
 }
 
 .game-over {
@@ -371,15 +371,15 @@
   font-size: 26px;
   font-weight: bold;
   letter-spacing: 2px;
-  color: #535353;
+  color: #444;
 }
 
 .restart-button {
   padding: 9px 22px;
-  border: 1px solid #777;
+  border: 1px solid #595959;
   border-radius: 3px;
   background: white;
-  color: #535353;
+  color: #444;
   font-family: monospace;
   font-size: 13px;
   font-weight: bold;
@@ -400,7 +400,7 @@
   margin-top: 12px;
   font-family: monospace;
   font-size: 12px;
-  color: #888;
+  color: #595959;
   letter-spacing: 0.5px;
 }
 
@@ -426,9 +426,9 @@
   font-family: monospace;
   font-size: 13px;
   font-weight: bold;
-  color: #535353;
+  color: #444;
   background-color: white;
-  border: 1px solid #aaa;
+  border: 1px solid #777;
   border-radius: 3px;
   cursor: pointer;
   touch-action: manipulation;
@@ -462,6 +462,16 @@
 .weather-button:active,
 .fullscreen-button:active {
   background-color: #eeeeee;
+}
+
+/* Keyboard focus visibility */
+button:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 3px;
+}
+
+.dark-mode button:focus-visible {
+  outline-color: #ffffff;
 }
 
 /* Weather effects */
@@ -548,7 +558,7 @@
   box-sizing: border-box;
   text-align: center;
   font-family: Arial, Helvetica, sans-serif;
-  color: #666;
+  color: #595959;
   background-color: white;
   border: 1px solid #d0d0d0;
   border-radius: 6px;
@@ -563,7 +573,7 @@
   font-family: monospace;
   font-size: 20px;
   letter-spacing: 2px;
-  color: #535353;
+  color: #444;
 }
 
 .game-info-intro {
@@ -571,10 +581,11 @@
   margin: 0 auto 28px;
   font-size: 14px;
   line-height: 1.6;
+  color: #595959;
 }
 
 .game-info-intro strong {
-  color: #535353;
+  color: #444;
 }
 
 .game-info-grid {
@@ -596,14 +607,14 @@
   font-family: monospace;
   font-size: 13px;
   letter-spacing: 0.5px;
-  color: #535353;
+  color: #444;
 }
 
 .game-info-item p {
   margin: 0;
   font-size: 13px;
   line-height: 1.6;
-  color: #777;
+  color: #595959;
 }
 
 .game-info-footer {
@@ -618,7 +629,7 @@
   font-family: monospace;
   font-size: 12px;
   line-height: 1.6;
-  color: #888;
+  color: #595959;
 }
 
 .game-footer {
@@ -628,7 +639,7 @@
   box-sizing: border-box;
   text-align: center;
   font-family: Arial, Helvetica, sans-serif;
-  color: #9aa0a6;
+  color: #595959;
 }
 
 .footer-language {
@@ -638,13 +649,14 @@
   flex-wrap: wrap;
   gap: 10px;
   font-size: 17px;
+  color: #595959;
 }
 
 .footer-language button {
   padding: 0;
   border: none;
   background: none;
-  color: #9aa0a6;
+  color: #595959;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 17px;
   cursor: pointer;
@@ -655,29 +667,31 @@
 }
 
 .footer-language button:hover {
-  color: #535353;
+  color: #333;
 }
 
 .footer-language button.active {
-  color: #535353;
+  color: #333;
   font-weight: bold;
 }
 
 .footer-credit {
   margin-top: 35px;
   font-size: 17px;
-  color: #9aa0a6;
+  color: #595959;
 }
 
 .footer-credit a {
-  color: #9aa0a6;
-  text-decoration: none;
+  color: #333;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   -webkit-tap-highlight-color: transparent;
 }
 
 .footer-credit a:hover {
-  color: #535353;
-  text-decoration: underline;
+  color: #111;
+  text-decoration-thickness: 2px;
 }
 
 /* Dark theme overrides */
@@ -691,7 +705,7 @@
 }
 
 .dark-mode .controls {
-  color: #9aa0a6;
+  color: #bdc1c6;
 }
 
 .dark-mode .controls span {
@@ -742,7 +756,7 @@
 .dark-mode .dark-mode-button {
   color: #e8eaed;
   background-color: #202124;
-  border-color: #777;
+  border-color: #9aa0a6;
 }
 
 .dark-mode .dark-mode-button:hover {
@@ -760,7 +774,7 @@
 .dark-mode .start-button {
   color: #e8eaed;
   background-color: #202124;
-  border-color: #aaa;
+  border-color: #bdc1c6;
 }
 
 .dark-mode .start-button:hover {
@@ -772,7 +786,7 @@
 }
 
 .dark-mode .start-hint {
-  color: #9aa0a6;
+  color: #bdc1c6;
 }
 
 .dark-mode .game-over {
@@ -786,7 +800,7 @@
 .dark-mode .restart-button {
   color: #e8eaed;
   background-color: #202124;
-  border-color: #777;
+  border-color: #bdc1c6;
 }
 
 .dark-mode .restart-button:hover {
@@ -798,7 +812,7 @@
 }
 
 .dark-mode .restart-hint {
-  color: #9aa0a6;
+  color: #bdc1c6;
 }
 
 .dark-mode .sound-button,
@@ -807,7 +821,7 @@
 .dark-mode .fullscreen-button {
   color: #e8eaed;
   background-color: #202124;
-  border-color: #777;
+  border-color: #9aa0a6;
 }
 
 .dark-mode .sound-button:hover,
@@ -836,12 +850,16 @@
 .dark-mode .game-info {
   background-color: #202124;
   border-color: #5f6368;
-  color: #9aa0a6;
+  color: #bdc1c6;
 }
 
 .dark-mode .game-info h2,
 .dark-mode .game-info-intro strong {
   color: #e8eaed;
+}
+
+.dark-mode .game-info-intro {
+  color: #bdc1c6;
 }
 
 .dark-mode .game-info-item {
@@ -854,7 +872,7 @@
 }
 
 .dark-mode .game-info-item p {
-  color: #9aa0a6;
+  color: #bdc1c6;
 }
 
 .dark-mode .game-info-footer {
@@ -862,32 +880,40 @@
 }
 
 .dark-mode .game-info-footer p {
-  color: #777;
+  color: #bdc1c6;
 }
 
 .dark-mode .game-footer {
-  color: #9aa0a6;
+  color: #bdc1c6;
+}
+
+.dark-mode .footer-language {
+  color: #bdc1c6;
 }
 
 .dark-mode .footer-language button {
-  color: #9aa0a6;
+  color: #bdc1c6;
 }
 
 .dark-mode .footer-language button:hover,
 .dark-mode .footer-language button.active {
-  color: #e8eaed;
+  color: #ffffff;
 }
 
 .dark-mode .footer-credit {
-  color: #9aa0a6;
+  color: #bdc1c6;
 }
 
 .dark-mode .footer-credit a {
-  color: #9aa0a6;
+  color: #e8eaed;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .dark-mode .footer-credit a:hover {
-  color: #e8eaed;
+  color: #ffffff;
+  text-decoration-thickness: 2px;
 }
 
 /* Color theme overrides */
