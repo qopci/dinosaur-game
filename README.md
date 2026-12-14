@@ -42,11 +42,11 @@ A Chrome Dinosaur-inspired endless runner built from scratch with React, JavaScr
 
 ### Desktop Gameplay
 
-![Dino Run desktop gameplay](screenshots/dino-gameplay.png)
+![Dino Run desktop gameplay](screenshots/desktop-gameplay.png)
 
 ### Mobile Gameplay
 
-<img src="screenshots/mobile-gameplay.png" alt="Dino Run mobile gameplay" width="250">
+<img src="screenshots/mobile-gameplay.jpeg" alt="Dino Run mobile gameplay" width="250">
 
 ## Purpose .☘︎ ݁˖
 
