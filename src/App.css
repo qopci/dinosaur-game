@@ -1142,12 +1142,18 @@ button:focus-visible {
     display: none;
   }
 
-  .start-hint {
+  .start-hint,
+  .restart-hint {
     font-size: 0;
   }
 
   .start-hint::after {
     content: 'Tap to start';
+    font-size: 12px;
+  }
+
+  .restart-hint::after {
+    content: 'Tap to restart';
     font-size: 12px;
   }
 
